@@ -1,0 +1,30 @@
+STUDGE LICENSE
+
+Copyright (c) 2026 Ritvik Culli (Team Resonance Renegades). All rights reserved.
+This license applies to everything made for Studge: the robot firmware, the companion apps (Android, Windows and web), the website, the robot design, wiring diagrams, case designs, artwork, voice clips and documentation ("Studge").
+
+1. USE
+You may download, install and use the Studge apps and website, and build one Studge robot for your own personal, non-commercial or classroom use.
+
+2. UNMODIFIED SHARING
+You may share unmodified copies of Studge, for free, provided that:
+  - This license is included unchanged, and
+  - Clear credit is given to Ritvik Culli and Team Resonance Renegades as the creators.
+
+3. MODIFIED VERSIONS AND COPIES
+You may change Studge for your own private use.
+You may not publish, sell, distribute or otherwise make available to anyone else any modified version of Studge, or any app, robot, product, website or project that copies its code, designs, artwork or text — including the Cognitive Prosecutor feature — without the prior written permission of Ritvik Culli.
+This applies whether it is free or paid, and on any platform (GitHub, app stores, Game Jolt, itch.io, Discord or otherwise).
+
+4. COMPETITIONS
+Studge is the work of Team Resonance Renegades. Nobody else may submit Studge, or a project copied from it, as their own work in any hackathon, competition, science fair or school assessment.
+
+5. PARTS NOT COVERED BY THIS LICENSE
+The Eagles of Europe game, its look and its campaign belong to earthball1235 and blackcrow and are covered only by their own license, included separately.
+Third-party software used by Studge keeps its own license: Espressif ESP-IDF and ESP-SR, the Arduino core for ESP32, Electron, Capacitor and any fonts.
+
+6. NO WARRANTY
+Studge is provided "as is", without warranty of any kind, express or implied. In no event shall the authors be liable for any claim, damages, injury or other liability arising from Studge or its use. Building the robot involves electronics and batteries: do it with adult supervision and at your own risk.
+
+7. REQUESTING PERMISSION
+To request permission, contact Ritvik Culli through https://github.com/studgebot.

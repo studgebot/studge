@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studge – the offline voice study robot</title>
+<meta name="claude:search" content="Landing page for Studge, an offline ESP32-S3 desk study robot with voice commands and a focus-timer app. Shows what it does, download buttons for the Android, Windows and firmware files, a get-started guide, and a searchable Help and fixes section. Crimson and parchment Napoleon theme.">
+<meta name="description" content="Studge is an offline ESP32-S3 study robot with a Cognitive Prosecutor that keeps you focused. Download the Android and Windows apps, build guide and help.">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--red:#7A1B22;--red2:#5a1218;--gold:#B8913A;--paper:#F4EBD3;--paper2:#E8DAB4;--ink:#2a1a12;--mut:#6b5a48}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper)}
+a{color:var(--red)}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:var(--red);color:#fff;box-shadow:0 2px 10px #0004}
+header .wrap{display:flex;align-items:center;gap:14px;height:56px}
+header b{font-size:18px;letter-spacing:.3px;display:flex;align-items:center;gap:8px}
+header b img{width:28px;height:28px;border-radius:7px}
+nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;padding:6px 11px;border-radius:8px;font-size:14px}
+nav a:hover{background:#fff2}
+.hero{background:radial-gradient(1200px 400px at 70% -10%,#a3333b,transparent),linear-gradient(160deg,var(--red),var(--red2));color:#fff;padding:64px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}
+.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.1;margin:0 0 14px;font-family:Georgia,"Times New Roman",serif}
+.hero p{font-size:18px;color:#f6e6d6;margin:0 0 22px;max-width:520px}
+.tag{display:inline-block;background:#ffffff22;border:1px solid #ffffff44;padding:3px 12px;border-radius:99px;font-size:13px;margin-bottom:14px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:600;text-decoration:none;font-size:16px;border:2px solid transparent;transition:.15s}
+.btn.gold{background:var(--gold);color:#2a1a12}
+.btn.gold:hover{background:#cda44a;transform:translateY(-1px)}
+.btn.ghost{border-color:#ffffff88;color:#fff}
+.btn.ghost:hover{background:#fff2}
+.hero img{width:100%;border-radius:18px;box-shadow:0 20px 50px #0008;border:3px solid #ffffff33}
+section{padding:60px 0}
+section.alt{background:var(--paper2)}
+h2{font-family:Georgia,serif;font-size:32px;margin:0 0 8px;color:var(--red)}
+.lead{color:var(--mut);margin:0 0 30px;max-width:640px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:#fff9;border:1px solid #b8913a55;border-radius:16px;padding:20px;box-shadow:0 2px 0 #b8913a33}
+.card h3{margin:0 0 6px;font-size:18px}
+.card .ic{font-size:28px}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.dl{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.dl .card{display:flex;flex-direction:column;gap:10px;background:#fff}
+.dl .btn{background:var(--red);color:#fff;justify-content:center;margin-top:auto}
+.dl .btn:hover{background:var(--red2)}
+.meta{font-size:13px;color:var(--mut)}
+ol.steps{margin:0;padding-left:20px;color:var(--mut);font-size:14.5px}
+ol.steps li{margin:3px 0}
+.note{background:#fff;border-left:5px solid var(--gold);padding:12px 16px;border-radius:8px;margin-top:22px;font-size:15px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.cols img{width:100%;border-radius:14px;border:1px solid #b8913a66}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:#fff;border-radius:12px;overflow:hidden}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid #e6dcc0}
+th{background:var(--red);color:#fff;font-weight:600}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{border:2px solid var(--red);background:transparent;color:var(--red);padding:7px 16px;border-radius:99px;font-weight:600;cursor:pointer;font-size:14px}
+.tabs button.on{background:var(--red);color:#fff}
+.faq{display:none}.faq.on{display:block}
+details{background:#fff;border:1px solid #b8913a55;border-radius:12px;margin:10px 0;padding:0 16px}
+summary{cursor:pointer;padding:14px 0;font-weight:600;list-style:none;display:flex;gap:10px;align-items:center}
+summary::before{content:"＋";color:var(--red);font-weight:700}
+details[open] summary::before{content:"－"}
+summary::-webkit-details-marker{display:none}
+details div{padding:0 0 14px;color:#3d2e22}
+details ul,details ol{margin:6px 0;padding-left:22px}
+code{background:#eadfc0;padding:1px 6px;border-radius:5px;font-size:.92em}
+.search{width:100%;max-width:420px;padding:10px 14px;border:2px solid #b8913a88;border-radius:12px;font-size:15px;background:#fff;margin-bottom:14px}
+footer{background:var(--red2);color:#e9d8c4;padding:32px 0;font-size:14px}
+footer a{color:#ffd88a}
+@media(max-width:760px){.hero .wrap,.cols{grid-template-columns:1fr}nav a{padding:6px 8px;font-size:13px}header b span{display:none}header .wrap{height:52px}nav{flex-wrap:nowrap;margin-left:auto}#ghLink{display:none}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <b><img src="icon.png" alt=""><span>Studge</span></b>
+  <nav><a href="#about">About</a><a href="#downloads">Downloads</a><a href="#start">Get started</a><a href="#help">Help</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>The study robot that keeps you honest.</h1>
+    <p>Studge, the study judge, is a pocket-sized, fully offline desk robot. It listens for “Hi ESP”, quizzes you, times your focus, and cross-examines you when you slip.</p>
+    <div class="btns">
+      <a class="btn gold" href="#downloads">⬇ Download the app</a>
+      <a class="btn ghost" href="#help">Need help?</a>
+    </div>
+  </div>
+  <img src="look.jpg" alt="Studge robot">
+</div></div>
+
+<section id="about"><div class="wrap">
+  <h2>What is Studge?</h2>
+  <p class="lead">A study robot built on an ESP32-S3. No internet, no cloud, no subscription. It makes its own Wi-Fi and your phone or laptop talks straight to it.</p>
+  <div class="grid">
+    <div class="card"><div class="ic">🎙️</div><h3>Offline voice</h3><p>Say “Hi ESP”, then a command like <i>start focus</i>, <i>calm</i> or <i>objection</i>. Speech is recognised on the robot itself.</p></div>
+    <div class="card"><div class="ic">⚖️</div><h3>Cognitive Prosecutor</h3><p>The ultrasonic sensor and mic tell if you are locked in, drifting, overloaded or AWOL. Slip up and it cross-examines you.</p></div>
+    <div class="card"><div class="ic">🧠</div><h3>Quizzes &amp; parole</h3><p>Quick spoken questions. Pass the “parole” quiz to earn your break back.</p></div>
+    <div class="card"><div class="ic">🏰</div><h3>Eagles of Europe</h3><p>The companion app turns focus time into a Napoleon campaign: win battles, earn medals, keep a case history.</p></div>
+    <div class="card"><div class="ic">🎵</div><h3>Relax Zone</h3><p>Upload your own mp3s once. They live on the robot and play from its speaker.</p></div>
+    <div class="card"><div class="ic">💡</div><h3>Mood light &amp; OLED</h3><p>RGB light, OLED face and judge’s eyes change with your focus.</p></div>
+  </div>
+  <h2 style="margin-top:46px;font-size:24px">Built with</h2>
+  <p class="meta" style="font-size:15px">ESP32-S3 DevKitC-1 (N16R8) · I2S MEMS mic · I2S amp + speaker · SH1106 OLED · HC-SR04 ultrasonic · LDR · RGB LED · 4 buttons · ESP-SR wake word · Arduino core for ESP32</p>
+</div></section>
+
+<section id="downloads" class="alt"><div class="wrap">
+  <h2>Downloads</h2>
+  <p class="lead">Both apps do the same thing. Pick the device you are using.</p>
+  <div class="dl">
+    <div class="card">
+      <div class="ic" style="font-size:34px">🤖</div><h3>Android app <span class="meta">v3.3.0</span></h3>
+      <div class="meta">APK · about 3 MB · Android 5.1 or newer</div>
+      <ol class="steps"><li>Download the file.</li><li>Tap it. If asked, allow <b>“Install unknown apps”</b> for your browser.</li><li>Join the <code>Studge</code> Wi-Fi, open the app.</li></ol>
+      <a class="btn" id="dlApk" href="#">⬇ Download APK</a>
+    </div>
+    <div class="card">
+      <div class="ic" style="font-size:34px">🖥️</div><h3>Windows app <span class="meta">v3.3.0 · Windows only</span></h3>
+      <div class="meta">ZIP · about 115 MB · Windows 10 or 11 (64-bit)</div>
+      <ol class="steps"><li>Download and unzip it.</li><li>Open the folder, double-click <code>Studge.exe</code>.</li><li>If Windows warns you: <b>More info → Run anyway</b>.</li></ol>
+      <a class="btn" id="dlWin" href="#">⬇ Download for Windows</a>
+    </div>
+    <div class="card">
+      <div class="ic" style="font-size:34px">🔧</div><h3>Robot firmware <span class="meta">Court edition</span></h3>
+      <div class="meta">ZIP · about 0.4 MB · Arduino IDE</div>
+      <ol class="steps"><li>Unzip, open <code>Studge.ino</code>.</li><li>Pick the board settings in <a href="#help" onclick="openFaq('flash')">Help</a>.</li><li>Upload to your ESP32-S3.</li></ol>
+      <a class="btn" id="dlFw" href="#">⬇ Download firmware</a>
+    </div>
+    <div class="card">
+      <div class="ic" style="font-size:34px">📱</div><h3>iPhone, iPad &amp; Mac <span class="meta">no download</span></h3>
+      <div class="meta">Works in Safari or Chrome</div>
+      <ol class="steps"><li>Turn on the robot and join the <code>Studge</code> Wi-Fi (password <code>studge123</code>). If it says “no internet”, stay connected.</li><li>Open Safari and type <code>http://192.168.4.1</code> (include the <code>http://</code>).</li><li>Optional: tap Share → <b>Add to Home Screen</b> (Mac: File → Add to Dock).</li></ol>
+      <a class="btn" href="http://192.168.4.1">Open the robot app</a>
+    </div>
+  </div>
+  <div class="note">🔒 These apps are not on an app store. Your phone or PC may warn you because of that. They are made by our team and only talk to the robot at <code>192.168.4.1</code>.</div>
+  <div class="note">💡 No app? Join the robot’s Wi-Fi and open <code>http://192.168.4.1</code> in any browser. The same app is built into the robot.</div>
+</div></section>
+
+<section id="start"><div class="wrap">
+  <h2>Get started in 4 steps</h2>
+  <p class="lead">From power-on to your first focus session.</p>
+  <div class="cols">
+    <div>
+      <div class="card" style="margin-bottom:14px"><h3>1 · Power it on</h3><p>Plug in a power bank (5 V) or your battery pack. The OLED shows the face.</p></div>
+      <div class="card" style="margin-bottom:14px"><h3>2 · Join its Wi-Fi</h3><p>Network <code>Studge</code>, password <code>studge123</code>. Your phone may say “no internet”. Stay connected.</p></div>
+      <div class="card" style="margin-bottom:14px"><h3>3 · Open the app</h3><p>Open the Studge app, or go to <code>192.168.4.1</code>. The chip at the top turns green: <b>🤖 Linked</b>.</p></div>
+      <div class="card"><h3>4 · Say “Hi ESP”</h3><p>Then try <i>start focus</i>. Sit in front of the sensor and the Prosecutor starts watching.</p></div>
+    </div>
+    <div>
+      <img src="wiring.jpg" alt="Studge system diagram">
+      <p class="meta" style="margin-top:8px">System diagram. Pins: mic 5/6/7 · amp 15/16/17 · OLED 8/9 · buttons 10/11/14/4 · ultrasonic 12/13 · LDR 1 · RGB 39/40/41.</p>
+    </div>
+  </div>
+  <h2 style="margin-top:46px;font-size:24px">Voice commands</h2>
+  <p class="meta" style="font-size:15px">Always say <b>“Hi ESP”</b> first, then wait for the beep.</p>
+  <table>
+    <tr><th>Say</th><th>What happens</th></tr>
+    <tr><td>start focus / stop focus</td><td>Starts or ends a focus session</td></tr>
+    <tr><td>calm / play music</td><td>Plays a relaxing song from the robot</td></tr>
+    <tr><td>objection / I object</td><td>Argue back during cross-examination</td></tr>
+    <tr><td>guilty / not guilty</td><td>Plead to the charge</td></tr>
+    <tr><td>make a deal / plea deal</td><td>Take a shorter, stricter focus deal</td></tr>
+    <tr><td>read the docket</td><td>Hear your focus record</td></tr>
+    <tr><td>do not disturb</td><td>Adjourn the court (the Prosecutor goes quiet)</td></tr>
+  </table>
+</div></section>
+
+<section id="help" class="alt"><div class="wrap">
+  <h2>Help &amp; fixes</h2>
+  <p class="lead">Most problems are one of these. Find yours, try the steps top to bottom.</p>
+  <input class="search" id="q" placeholder="🔍 Search problems… e.g. wifi, sound, hot">
+  <div class="tabs" id="tabs">
+    <button class="on" data-t="all">All</button><button data-t="app">App</button><button data-t="robot">Robot</button><button data-t="court">Prosecutor</button><button data-t="build">Build &amp; upload</button>
+  </div>
+
+  <div id="faqs">
+
+  <details data-t="app" data-id="reach"><summary>App says “Could not reach Studge”</summary><div><ol>
+    <li>Power the robot and wait <b>10 seconds</b> for it to start.</li>
+    <li>On your phone, join the Wi-Fi called <code>Studge</code> (password <code>studge123</code>).</li>
+    <li>If the phone says “no internet, stay connected?” choose <b>Yes / Stay connected</b>.</li>
+    <li>Turn <b>mobile data off</b> for a moment. Some phones send traffic over data instead of the robot.</li>
+    <li>Open the app and tap <b>Connect</b>. The address must be <code>192.168.4.1</code>.</li>
+    <li>Still no luck? Open <code>http://192.168.4.1/status</code> in the phone browser. If you see <code>OK</code> the robot is fine, restart the app.</li>
+    <li>If not, press the robot’s <b>RST</b> button and try again.</li></ol></div></details>
+
+  <details data-t="app" data-id="addr"><summary>I typed a different robot address and it does not work</summary><div>The Android app only allows <code>192.168.4.1</code>, the robot’s own address. This is on purpose, for security. Use the Windows app or a browser if you need another address.</div></details>
+
+  <details data-t="app" data-id="install"><summary>Android will not install the APK</summary><div><ul>
+    <li>Allow <b>Install unknown apps</b> for the browser or file manager you used. Settings → Apps → your browser → Install unknown apps.</li>
+    <li>If Play Protect says “unrecognised app”, tap <b>More details → Install anyway</b>.</li>
+    <li>“App not installed”: delete an older Studge first (older builds used a different signature), then install again.</li>
+    <li>Make sure the download finished. The file should be about 3 MB.</li></ul></div></details>
+
+  <details data-t="app" data-id="smart"><summary>Windows says “Windows protected your PC”</summary><div>It does that for any app without a paid certificate. Click <b>More info</b>, then <b>Run anyway</b>. Always unzip the folder first. Do not run the exe from inside the zip.</div></details>
+
+  <details data-t="app" data-id="notif"><summary>No notification when my timer ends</summary><div><ul>
+    <li>Android 13 or newer asks for notification permission the first time. Allow it, or go to Settings → Apps → Studge → Notifications.</li>
+    <li>Turn off battery “optimise / restrict” for Studge if your phone is aggressive about it.</li>
+    <li>On Windows, allow notifications when the app asks.</li></ul></div></details>
+
+  <details data-t="app" data-id="sync"><summary>Robot and app do not match (timer, boss, break)</summary><div>Check the chip at the top says <b>🤖 Linked</b>. If it says Offline, follow “Could not reach Studge” above. The app reconnects by itself every few seconds once you are on the robot’s Wi-Fi.</div></details>
+
+  <details data-t="app" data-id="music"><summary>Relax Zone songs will not upload or play</summary><div><ul>
+    <li>You must be linked to the robot first.</li>
+    <li>Use mp3 files. Long songs take space. Keep a few short ones. The app shows how much room is left.</li>
+    <li>If it says “full”, delete a song and try again.</li>
+    <li>Songs play on the <b>robot’s</b> speaker, not the phone.</li></ul></div></details>
+
+  <details data-t="robot" data-id="hiesp"><summary>“Hi ESP” does not work</summary><div><ul>
+    <li>Speak clearly about 30 cm to 1 m from the robot. Say <b>“Hi ESP”</b>, wait for the beep, then the command.</li>
+    <li>The robot is deaf while it is playing sound, recording, or in a listening window. Wait a moment.</li>
+    <li>Press <b>RST</b> if it stopped responding. Make sure the board setting <b>Partition: ESP SR 16M</b> was used when uploading.</li>
+    <li>Check the mic wires: SCK → 5, WS → 6, SD → 7, plus 3V3 and GND.</li></ul></div></details>
+
+  <details data-t="robot" data-id="sound"><summary>No sound or very quiet</summary><div><ul>
+    <li>Open <code>Studge.ino</code>, find <code>VOLUME</code> near line 27 and raise it (scale 0–10).</li>
+    <li>Check amp wires: BCLK → 15, LRC → 16, DIN → 17, VIN → 3V3 and GND.</li>
+    <li>A weak power source also makes it quiet. Use a good 5 V power bank (2 A or more).</li>
+    <li>Run the part-test sketch to check the speaker alone.</li></ul></div></details>
+
+  <details data-t="robot" data-id="oled"><summary>OLED is blank or garbled</summary><div><ul>
+    <li>Wires: SDA → 8, SCL → 9, VCC, GND. Swap SDA and SCL if nothing shows.</li>
+    <li>Make sure the screen is a <b>SH1106</b> type. Reseat the jumpers firmly.</li></ul></div></details>
+
+  <details data-t="robot" data-id="wifi"><summary>I cannot see the Studge Wi-Fi</summary><div><ul>
+    <li>Wait 10 to 15 seconds after power-on.</li>
+    <li>Make sure the robot has enough power. Brown-outs make it reboot over and over.</li>
+    <li>Press <b>RST</b>. If it still does not appear, re-upload the firmware.</li>
+    <li>Some phones only show 2.4 GHz networks after a refresh. Turn Wi-Fi off and on.</li></ul></div></details>
+
+  <details data-t="robot" data-id="hot"><summary>The ESP32 feels warm or hot</summary><div>A little warm is normal, like a phone. If it is too hot to touch: lower <code>VOLUME</code>, make sure the amp VIN is on 3V3 not 5 V on a shared weak rail, add airflow, and check nothing is shorted. Unplug it if you smell anything.</div></details>
+
+  <details data-t="robot" data-id="buttons"><summary>A button does nothing</summary><div>Buttons are A → GPIO 10, B → 11, C → 14, D → 4, each to GND. If you use straws as plungers, make sure each straw presses the button squarely. During the court scene A/B/C/D are objection, guilty, not guilty and deal.</div></details>
+
+  <details data-t="robot" data-id="sensors"><summary>Light sensor or distance readings look wrong</summary><div><ul>
+    <li>Set <code>DARK_LEVEL</code> in the sketch for your room (run it, note the LDR value in light and dark, pick a number in between).</li>
+    <li>The ultrasonic sensor needs a clear view in front. Soft clothes and angles give bad readings.</li>
+    <li>Powering the HC-SR04 from 5 V gives the most stable readings. Its echo pin needs a voltage divider to 3.3 V.</li></ul></div></details>
+
+  <details data-t="robot" data-id="power"><summary>Which battery or power should I use?</summary><div><ul>
+    <li><b>Easiest:</b> a normal USB power bank (5 V, 2 A+).</li>
+    <li><b>Own pack:</b> protected 18650 cell → TP4056 charger → XL6009 boost set to <b>5.0 V</b> → ESP32 5V pin.</li>
+    <li>Set the boost voltage with a multimeter <b>before</b> connecting the robot. Never use a bare unprotected cell.</li></ul></div></details>
+
+  <details data-t="court" data-id="strict"><summary>The Prosecutor is too strict or keeps accusing me</summary><div><ul>
+    <li>Say <b>“Hi ESP, do not disturb”</b> to adjourn the court, or tap the Adjourn button in the app.</li>
+    <li>The Pardon button clears your strikes.</li>
+    <li>Sit steady in front of the sensor, about 30 to 60 cm away. Leaning far back reads as “drifting”.</li>
+    <li>Turn it off completely: in the sketch set <code>USE_COURT false</code> and upload again.</li></ul></div></details>
+
+  <details data-t="court" data-id="sigh"><summary>It does not notice my sighs, or reacts to noise</summary><div>Sigh and loudness detection is a rough estimate from the mic. In a noisy room it backs off on purpose. You can tune <code>PR_SIGH_MIN</code>, <code>PR_LOUD_RATIO</code> and friends in <code>prosecutor.h</code>.</div></details>
+
+  <details data-t="court" data-id="break"><summary>My break is “held”</summary><div>That is the Prosecutor holding your break until you pass the parole quiz. Answer the spoken questions (true or false) or press Pardon in the app. If you are genuinely overloaded it will run a short calm recess instead.</div></details>
+
+  <details data-t="build" data-id="flash"><summary>Arduino settings to upload the firmware</summary><div><table>
+    <tr><th>Setting</th><th>Value</th></tr>
+    <tr><td>Board</td><td>ESP32S3 Dev Module (esp32 core 3.x)</td></tr>
+    <tr><td>Flash size</td><td>16 MB</td></tr>
+    <tr><td>PSRAM</td><td>OPI PSRAM</td></tr>
+    <tr><td>USB CDC On Boot</td><td>Enabled</td></tr>
+    <tr><td>Partition scheme</td><td>ESP SR 16M (needed for voice)</td></tr></table>
+    <p>Open <code>Studge.ino</code> with <code>prosecutor.h</code>, <code>assets.h</code> and <code>Studge_App.html</code> in the same folder.</p></div></details>
+
+  <details data-t="build" data-id="port"><summary>Board not found or upload fails</summary><div><ul>
+    <li>Use the USB port marked <b>USB</b>, not UART, and a data cable (not charge-only).</li>
+    <li>Hold <b>BOOT</b>, tap <b>RST</b>, release BOOT, then upload.</li>
+    <li>Close any open Serial Monitor first. Pick the right COM port in Tools → Port.</li></ul></div></details>
+
+  <details data-t="build" data-id="compile"><summary>Compile errors</summary><div><ul>
+    <li>Use esp32 core version 3.x and the settings above.</li>
+    <li>Keep all the files in one folder named <code>Studge</code>.</li>
+    <li>Copy the first red error line and send it to us. The one at the top matters most.</li></ul></div></details>
+
+  </div>
+  <p id="none" class="meta" style="display:none">Nothing matched. Try another word, or open an issue on GitHub.</p>
+  <div class="note">Still stuck? <a id="issueLink" href="#">Open an issue on GitHub</a> and tell us what you see on the OLED and which step you got to.</div>
+</div></section>
+
+<footer><div class="wrap">
+  <b>Studge</b> · Created by Ritvik Culli · Team Resonance Renegades (Ritvik &amp; Ethan) · The Pupil Saveetha Eco School, Chennai<br>
+  In collaboration with earthball1235 and blackcrow64, creators of Eagles of Europe.<br>
+  Copyright (c) 2026 Ritvik Culli. All rights reserved. <a href="license.html">Licenses</a> · <a id="ghLink2" href="#">GitHub</a>
+</div></footer>
+
+<script>
+/* ====== EDIT THESE TWO LINES ====== */
+const GH_USER = "studgebot";
+const GH_REPO = "studge";
+/* The download buttons point at the latest GitHub Release. Upload files named exactly:
+   Studge.apk, Studge-Windows.zip, Studge-Firmware.zip */
+const REPO = "https://github.com/" + GH_USER + "/" + GH_REPO;
+const REL  = REPO + "/releases/latest/download/";
+const $ = id => document.getElementById(id);
+$("dlApk").href = REL + "Studge.apk";
+$("dlWin").href = REL + "Studge-Windows.zip";
+$("dlFw").href  = REL + "Studge-Firmware.zip";
+$("ghLink2").href = REPO;
+$("issueLink").href = REPO + "/issues/new";
+
+let tab = "all";
+function filter(){
+  const q = $("q").value.trim().toLowerCase(); let n = 0;
+  document.querySelectorAll("#faqs details").forEach(d=>{
+    const ok = (tab==="all"||d.dataset.t===tab) && (!q || d.textContent.toLowerCase().replace(/-/g,"").includes(q.replace(/-/g,"")));
+    d.style.display = ok ? "" : "none"; if(ok) n++;
+  });
+  $("none").style.display = n ? "none" : "block";
+}
+$("q").addEventListener("input", filter);
+$("tabs").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  tab = b.dataset.t;
+  document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on", x===b));
+  filter();
+});
+function openFaq(id){
+  const d = document.querySelector('details[data-id="'+id+'"]'); if(!d) return;
+  tab="all"; $("q").value=""; document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on", x.dataset.t==="all"));
+  filter(); d.open = true; setTimeout(()=>d.scrollIntoView({behavior:"smooth",block:"center"}),50);
+}
+if(location.hash.startsWith("#help-")) openFaq(location.hash.slice(6));
+</script>
+</body>
+</html>

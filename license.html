@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Licenses – Studge</title>
+<link rel="icon" href="icon.png">
+<style>
+:root{--red:#7A1B22;--red2:#5a1218;--gold:#B8913A;--paper:#F4EBD3;--paper2:#E8DAB4;--ink:#2a1a12;--mut:#6b5a48}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper)}
+a{color:var(--red)}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:var(--red);color:#fff;box-shadow:0 2px 10px #0004}
+header .wrap{display:flex;align-items:center;gap:14px;height:56px}
+header b{font-size:18px;letter-spacing:.3px;display:flex;align-items:center;gap:8px}
+header b img{width:28px;height:28px;border-radius:7px}
+nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;padding:6px 11px;border-radius:8px;font-size:14px}
+nav a:hover{background:#fff2}
+.hero{background:radial-gradient(1200px 400px at 70% -10%,#a3333b,transparent),linear-gradient(160deg,var(--red),var(--red2));color:#fff;padding:64px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}
+.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.1;margin:0 0 14px;font-family:Georgia,"Times New Roman",serif}
+.hero p{font-size:18px;color:#f6e6d6;margin:0 0 22px;max-width:520px}
+.tag{display:inline-block;background:#ffffff22;border:1px solid #ffffff44;padding:3px 12px;border-radius:99px;font-size:13px;margin-bottom:14px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:600;text-decoration:none;font-size:16px;border:2px solid transparent;transition:.15s}
+.btn.gold{background:var(--gold);color:#2a1a12}
+.btn.gold:hover{background:#cda44a;transform:translateY(-1px)}
+.btn.ghost{border-color:#ffffff88;color:#fff}
+.btn.ghost:hover{background:#fff2}
+.hero img{width:100%;border-radius:18px;box-shadow:0 20px 50px #0008;border:3px solid #ffffff33}
+section{padding:60px 0}
+section.alt{background:var(--paper2)}
+h2{font-family:Georgia,serif;font-size:32px;margin:0 0 8px;color:var(--red)}
+.lead{color:var(--mut);margin:0 0 30px;max-width:640px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:#fff9;border:1px solid #b8913a55;border-radius:16px;padding:20px;box-shadow:0 2px 0 #b8913a33}
+.card h3{margin:0 0 6px;font-size:18px}
+.card .ic{font-size:28px}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.dl{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.dl .card{display:flex;flex-direction:column;gap:10px;background:#fff}
+.dl .btn{background:var(--red);color:#fff;justify-content:center;margin-top:auto}
+.dl .btn:hover{background:var(--red2)}
+.meta{font-size:13px;color:var(--mut)}
+ol.steps{margin:0;padding-left:20px;color:var(--mut);font-size:14.5px}
+ol.steps li{margin:3px 0}
+.note{background:#fff;border-left:5px solid var(--gold);padding:12px 16px;border-radius:8px;margin-top:22px;font-size:15px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.cols img{width:100%;border-radius:14px;border:1px solid #b8913a66}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:#fff;border-radius:12px;overflow:hidden}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid #e6dcc0}
+th{background:var(--red);color:#fff;font-weight:600}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{border:2px solid var(--red);background:transparent;color:var(--red);padding:7px 16px;border-radius:99px;font-weight:600;cursor:pointer;font-size:14px}
+.tabs button.on{background:var(--red);color:#fff}
+.faq{display:none}.faq.on{display:block}
+details{background:#fff;border:1px solid #b8913a55;border-radius:12px;margin:10px 0;padding:0 16px}
+summary{cursor:pointer;padding:14px 0;font-weight:600;list-style:none;display:flex;gap:10px;align-items:center}
+summary::before{content:"＋";color:var(--red);font-weight:700}
+details[open] summary::before{content:"－"}
+summary::-webkit-details-marker{display:none}
+details div{padding:0 0 14px;color:#3d2e22}
+details ul,details ol{margin:6px 0;padding-left:22px}
+code{background:#eadfc0;padding:1px 6px;border-radius:5px;font-size:.92em}
+.search{width:100%;max-width:420px;padding:10px 14px;border:2px solid #b8913a88;border-radius:12px;font-size:15px;background:#fff;margin-bottom:14px}
+footer{background:var(--red2);color:#e9d8c4;padding:32px 0;font-size:14px}
+footer a{color:#ffd88a}
+@media(max-width:760px){.hero .wrap,.cols{grid-template-columns:1fr}nav a{padding:6px 8px;font-size:13px}header b span{display:none}header .wrap{height:52px}nav{flex-wrap:nowrap;margin-left:auto}#ghLink{display:none}}
+
+.lic{background:#fff;border:1px solid #b8913a55;border-radius:16px;padding:24px 28px;margin-bottom:26px}
+.lic h3{color:var(--red);font-family:Georgia,serif;margin:18px 0 4px}.lic p,.lic li{margin:5px 0}
+.jump{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 26px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <b><img src="icon.png" alt=""><span>Studge</span></b>
+  <nav><a href="index.html">Home</a><a href="index.html#downloads">Downloads</a><a href="index.html#help">Help</a></nav>
+</div></header>
+<section><div class="wrap">
+  <h2>Licenses</h2>
+  <p class="lead">Studge and Eagles of Europe have separate licenses. Each one only covers its own parts.</p>
+  <div class="jump"><a class="btn gold" href="#studge">Studge license</a><a class="btn gold" href="#eagles">Eagles of Europe license</a></div>
+  <div class="lic" id="studge"><h2 style="font-size:26px">Studge License</h2>
+  <p>Copyright (c) 2026 Ritvik Culli (Team Resonance Renegades). All rights reserved.</p>
+<p>This license applies to everything made for Studge: the robot firmware, the companion apps (Android, Windows and web), the website, the robot design, wiring diagrams, case designs, artwork, voice clips and documentation (&quot;Studge&quot;).</p>
+<h3>1. Use</h3>
+<p>You may download, install and use the Studge apps and website, and build one Studge robot for your own personal, non-commercial or classroom use.</p>
+<h3>2. Unmodified Sharing</h3>
+<p>You may share unmodified copies of Studge, for free, provided that:</p>
+<ul>
+<li>This license is included unchanged, and</li>
+<li>Clear credit is given to Ritvik Culli and Team Resonance Renegades as the creators.</li>
+</ul>
+<h3>3. Modified Versions And Copies</h3>
+<p>You may change Studge for your own private use.</p>
+<p>You may <b>not</b> publish, sell, distribute or otherwise make available to anyone else any modified version of Studge, or any app, robot, product, website or project that copies its code, designs, artwork or text — including the Cognitive Prosecutor feature — without the prior written permission of Ritvik Culli.</p>
+<p>This applies whether it is free or paid, and on any platform (GitHub, app stores, Game Jolt, itch.io, Discord or otherwise).</p>
+<h3>4. Competitions</h3>
+<p>Studge is the work of Team Resonance Renegades. Nobody else may submit Studge, or a project copied from it, as their own work in any hackathon, competition, science fair or school assessment.</p>
+<h3>5. Parts Not Covered By This License</h3>
+<p>The Eagles of Europe game, its look and its campaign belong to earthball1235 and blackcrow and are covered only by their own license, included separately.</p>
+<p>Third-party software used by Studge keeps its own license: Espressif ESP-IDF and ESP-SR, the Arduino core for ESP32, Electron, Capacitor and any fonts.</p>
+<h3>6. No Warranty</h3>
+<p>Studge is provided &quot;as is&quot;, without warranty of any kind, express or implied. In no event shall the authors be liable for any claim, damages, injury or other liability arising from Studge or its use. Building the robot involves electronics and batteries: do it with adult supervision and at your own risk.</p>
+<h3>7. Requesting Permission</h3>
+<p>To request permission, contact Ritvik Culli through <a href="https://github.com/studgebot" target="_blank" rel="noopener">https://github.com/studgebot</a>.</p>
+  <p class="meta"><a href="LICENSE.txt">Plain text version</a></p></div>
+  <div class="lic" id="eagles"><h2 style="font-size:26px">Eagles of Europe License</h2>
+  <p class="meta">Included unchanged, as its authors earthball1235 and blackcrow require.</p>
+  <p>Copyright (c) earthball1235 and blackcrow. All rights reserved.</p>
+<p>This license applies to the source code, compiled builds, and all other files of the &quot;Eagles of Europe&quot; game (the &quot;Software&quot;).</p>
+<h3>1. Use</h3>
+<p>You may freely download, install, and use the Software, including for private modification and personal experimentation.</p>
+<h3>2. Unmodified Redistribution</h3>
+<p>You may redistribute unmodified copies of the Software, in source or compiled form, provided that:</p>
+<ul>
+<li>This license is included unchanged, and</li>
+<li>Clear credit is given to earthball1235 and blackcrow as the original authors.</li>
+</ul>
+<h3>3. Modified Versions</h3>
+<p>You may modify the Software for your own personal, private use.</p>
+<p>You may <b>not</b> publish, distribute, or otherwise make available to any third party any modified version of the Software — including but not limited to forks, patches, recompiled builds, or works that incorporate modified portions of this code — without the prior express written permission of earthball1235 or blackcrow.</p>
+<p>This restriction applies regardless of whether the modified version is distributed for free or for payment, and regardless of the platform (Modrinth, CurseForge, GitHub, Discord, itch.io, or otherwise).</p>
+<h3>4. Platform &amp; Web Distribution</h3>
+<p>earthball1235 and blackcrow, as the copyright holders, may themselves submit, upload, host, or otherwise publish the Software — modified or unmodified — on any web-based game portal, storefront, or distribution platform (including but not limited to Poki, CrazyGames, itch.io, Kongregate, Newgrounds, and Game Jolt), and may integrate whatever platform SDK, ad script, analytics snippet, save-data wrapper, or loading shim that platform requires for hosting. Such platform integration is done under the authors&#x27; own rights as copyright holders and is not itself a grant of rights to any third party.</p>
+<p>A platform hosting the Software under this section may serve the game to players (including within an iframe or its own player shell, and including running ads around or before it as part of its normal service) without that hosting being considered redistribution requiring separate permission, so long as the game&#x27;s in-game credit to earthball1235 and blackcrow remains visible and unaltered.</p>
+<h3>5. Third-Party Fonts</h3>
+<p>The Software loads the &quot;Cinzel&quot; and &quot;EB Garamond&quot; typefaces from Google Fonts. Those fonts are distributed under the SIL Open Font License and are not covered by this license; they may be used, embedded, and redistributed under their own terms.</p>
+<h3>6. No Warranty</h3>
+<p>The Software is provided &quot;as is&quot;, without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose, and noninfringement. In no event shall the authors be liable for any claim, damages, or other liability arising from the Software or its use.</p>
+<h3>7. Requesting Permission</h3>
+<p>To request permission to distribute a modified version, contact earthball1235 or blackcrow directly.</p>
+  <p class="meta"><a href="EAGLES_OF_EUROPE_LICENSE.txt">Plain text version</a></p></div>
+</div></section>
+<footer><div class="wrap">
+  <b>Studge</b> · Created by Ritvik Culli · In collaboration with earthball1235 and blackcrow64.<br>
+  Copyright (c) 2026 Ritvik Culli. All rights reserved.
+</div></footer>
+</body>
+</html>
