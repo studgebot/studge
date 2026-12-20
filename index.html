@@ -53,6 +53,13 @@ h2{font-family:Georgia,serif;font-size:32px;margin:0 0 8px;color:var(--red)}
 .dl .btn{background:var(--red);color:#fff;justify-content:center;margin-top:auto}
 .dl .btn:hover{background:var(--red2)}
 .meta{font-size:13px;color:var(--mut)}
+.dl .ai-card{grid-column:1/-1;background:linear-gradient(135deg,#2a1a12,#4a2418);color:#fff;border:1px solid var(--gold);position:relative;overflow:hidden}
+.ai-card h3{color:#fff}.ai-card .meta{color:#e9d9b8}.ai-card ol.steps{color:#f3e7cf}
+.ai-card .tag{display:inline-block;background:var(--gold);color:#2a1a12;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;margin-left:6px;vertical-align:middle}
+.ai-card .ai-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.dl .ai-card .btn{background:var(--gold);color:#2a1a12;margin-top:0;flex:1 1 220px}
+.dl .ai-card .btn:hover{background:#cda44a}
+.ai-card a.rel{color:#f0d48a;font-size:14px}
 ol.steps{margin:0;padding-left:20px;color:var(--mut);font-size:14.5px}
 ol.steps li{margin:3px 0}
 .note{background:#fff;border-left:5px solid var(--gold);padding:12px 16px;border-radius:8px;margin-top:22px;font-size:15px}
@@ -115,8 +122,18 @@ footer a{color:#ffd88a}
 
 <section id="downloads" class="alt"><div class="wrap">
   <h2>Downloads</h2>
-  <p class="lead">Both apps do the same thing. Pick the device you are using.</p>
+  <p class="lead">Try the new Studge AI beta, or pick the regular app for the device you are using.</p>
   <div class="dl">
+    <div class="card ai-card">
+      <div class="ic" style="font-size:34px">🧠</div><h3>Studge AI <span class="tag">BETA · NEW</span></h3>
+      <div class="meta">A built-in AI tutor that works with no internet: it explains topics, solves maths step by step and makes quizzes. Pick “Studge Brain Lite” for fast answers or “Studge Brain” for harder questions.</div>
+      <ol class="steps"><li>Use Wi-Fi: each download is big (about 1.6–1.7 GB) because the AI is inside the app.</li><li>Android: uninstall any older Studge first, then open the APK. Windows: run the installer. If warned, choose <b>More info → Run anyway</b>.</li><li>Needs about 4 GB of free space and 4 GB of RAM or more.</li></ol>
+      <div class="ai-btns">
+        <a class="btn" id="dlAiApk" href="#">⬇ Android APK · 1.6 GB</a>
+        <a class="btn" id="dlAiWin" href="#">⬇ Windows installer · 1.7 GB</a>
+      </div>
+      <a class="rel" id="aiRel" href="#">Release notes and all files →</a>
+    </div>
     <div class="card">
       <div class="ic" style="font-size:34px">🤖</div><h3>Android app <span class="meta">v3.3.0</span></h3>
       <div class="meta">APK · about 3 MB · Android 5.1 or newer</div>
@@ -305,6 +322,12 @@ const $ = id => document.getElementById(id);
 $("dlApk").href = REL + "Studge.apk";
 $("dlWin").href = REL + "Studge-Windows.zip";
 $("dlFw").href  = REL + "Studge-Firmware.zip";
+/* Studge AI (beta) pre-release: upload files named exactly Studge-AI.apk and Studge-Windows-Setup.exe */
+const AI_TAG = "v3.4.0prereleaseAI";
+const AI_REL = REPO + "/releases/download/" + AI_TAG + "/";
+$("dlAiApk").href = AI_REL + "Studge-AI.apk";
+$("dlAiWin").href = AI_REL + "Studge-Windows-Setup.exe";
+$("aiRel").href = REPO + "/releases/tag/" + AI_TAG;
 $("ghLink2").href = REPO;
 $("issueLink").href = REPO + "/issues/new";
 
