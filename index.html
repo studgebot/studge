@@ -8,6 +8,11 @@
 <meta name="description" content="Studge is an offline ESP32-S3 study robot with a Cognitive Prosecutor that keeps you focused. Download the Android and Windows apps, build guide and help.">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Studge – the study judge">
+<meta property="og:description" content="An offline ESP32-S3 study robot with a Cognitive Prosecutor that keeps you focused.">
+<meta property="og:image" content="https://studgebot.github.io/studge/share.jpg">
+<meta property="og:url" content="https://studgebot.github.io/studge/">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--red:#7A1B22;--red2:#5a1218;--gold:#B8913A;--paper:#F4EBD3;--paper2:#E8DAB4;--ink:#2a1a12;--mut:#6b5a48}
 *{box-sizing:border-box}
@@ -33,7 +38,7 @@ nav a:hover{background:#fff2}
 .btn.gold:hover{background:#cda44a;transform:translateY(-1px)}
 .btn.ghost{border-color:#ffffff88;color:#fff}
 .btn.ghost:hover{background:#fff2}
-.hero img{width:100%;border-radius:18px;box-shadow:0 20px 50px #0008;border:3px solid #ffffff33}
+.hero img{width:100%;height:auto;border-radius:18px;box-shadow:0 20px 50px #0008;border:3px solid #ffffff33}
 section{padding:60px 0}
 section.alt{background:var(--paper2)}
 h2{font-family:Georgia,serif;font-size:32px;margin:0 0 8px;color:var(--red)}
@@ -90,7 +95,7 @@ footer a{color:#ffd88a}
       <a class="btn ghost" href="#help">Need help?</a>
     </div>
   </div>
-  <img src="look.jpg" alt="Studge robot">
+  <img src="look.jpg" srcset="look.jpg 1200w, look-2x.jpg 2400w" sizes="(max-width:1020px) 100vw, 560px" width="1200" height="767" alt="Studge robot: white box with an OLED screen, two ultrasonic eyes, buttons A and B and a mood light, linked over Wi-Fi to the Studge app on a tablet">
 </div></div>
 
 <section id="about"><div class="wrap">
