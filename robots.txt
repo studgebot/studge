@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://studgebot.github.io/studge/sitemap.xml
